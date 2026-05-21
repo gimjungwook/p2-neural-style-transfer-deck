@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 10 · Content Loss</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+  .slide { padding-top: 132px; }
+  .ccols { margin-top: 26px; display: grid; grid-template-columns: 1.1fr 1fr; gap: 56px; align-items: start; }
+  .math-block { display: block; text-align: center; }
+  .symbols { margin-top: 16px; }
+  .grad-card { border: 2px solid var(--structure-lo); background: var(--structure-bg); border-radius: 20px; padding: 24px 30px; }
+  .grad-card .gh { font-size: 22px; font-weight: 700; color: var(--structure); margin-bottom: 6px; letter-spacing: -0.01em; }
+  .takeaway-line { margin-top: 22px; font-family: var(--font-serif); font-style: italic; font-size: 27px; line-height: 1.4; color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 3 · Scoring "structure is similar"</span>
+    <span class="slide-counter">15 / 32</span>
+  </header>
+
+  <span class="eyebrow structure"><span class="dot"></span> 📐 THE FIRST REAL LOSS</span>
+  <h1 class="slide-title">Content loss = squared difference of <span class="hl">deep features</span>.</h1>
+
+  <div class="ccols">
+    <div>
+      <div class="math-block">$$ \mathcal{L}_{content}(p,x,l) = \frac{1}{2}\sum_{i,j}\left(F_{ij}^{l} - P_{ij}^{l}\right)^2 $$</div>
+      <table class="symbols">
+        <tr><td>$F_{ij}^{l}$</td><td>generated image's response</td></tr>
+        <tr><td>$P_{ij}^{l}$</td><td>content photo's response, same spot</td></tr>
+        <tr><td>$(F-P)^2$</td><td>positive, punishes big gaps harder</td></tr>
+        <tr><td>$\tfrac{1}{2}$</td><td>so the 2 cancels when differentiated</td></tr>
+      </table>
+    </div>
+    <div>
+      <div class="grad-card">
+        <div class="gh">Repair signal — split into two cases</div>
+        <div class="math-block" style="background:transparent;border:none;padding:6px 0;">$$ \frac{\partial \mathcal{L}_{content}}{\partial F_{ij}^{l}} = \begin{cases} (F^l - P^l)_{ij} & F_{ij}^{l} > 0 \\[4pt] 0 & F_{ij}^{l} < 0 \end{cases} $$</div>
+      </div>
+      <p class="takeaway-line">"Wherever the generated image responds differently at the deep layer, push the pixels to close that gap."</p>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>10 · Content loss + its gradient</span>
+    <span>Low loss = similar structure, not identical pixels</span>
+  </footer>
+</section>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script>window.addEventListener('load',()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); });</script>
+</body>
+</html>

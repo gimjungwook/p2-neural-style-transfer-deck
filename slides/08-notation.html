@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 08 · Notation</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+  .slide { padding-top: 132px; }
+  .ncols { margin-top: 30px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: start; }
+  .symbols { margin-top: 18px; }
+  .ncols .math-block { display: block; text-align: center; }
+  .depth { display: flex; flex-direction: column; gap: 20px; }
+  .dcard { border: 2px solid var(--border); border-radius: 20px; padding: 26px 30px; }
+  .dcard.sh { background: var(--style-bg); border-color: var(--style-lo); }
+  .dcard.de { background: var(--structure-bg); border-color: var(--structure-lo); }
+  .dcard h3 { font-size: 28px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.01em; }
+  .dcard.sh h3 { color: var(--style); } .dcard.de h3 { color: var(--structure); }
+  .dcard p { font-size: 22px; color: var(--fg-muted); line-height: 1.4; font-weight: 500; }
+  .dcard .e { font-size: 34px; margin-right: 10px; vertical-align: -4px; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 2 · One layer's response, as a matrix</span>
+    <span class="slide-counter">11 / 32</span>
+  </header>
+
+  <span class="eyebrow structure"><span class="dot"></span> 🧠 HOW WE WRITE ONE LAYER</span>
+  <h1 class="slide-title">One layer, written as a <span class="hl">matrix</span>.</h1>
+
+  <div class="ncols">
+    <div>
+      <div class="math-block">$$ F_{ij}^{l} \qquad\qquad F^{l} \in \mathbb{R}^{N_l \times M_l} $$</div>
+      <table class="symbols">
+        <tr><td>$l$</td><td>which layer of the CNN</td></tr>
+        <tr><td>$i$</td><td>which filter</td></tr>
+        <tr><td>$j$</td><td>which spot in the image</td></tr>
+        <tr><td>$N_l$</td><td>number of filters in layer $l$</td></tr>
+        <tr><td>$M_l$</td><td>all the positions, lined up in a row</td></tr>
+      </table>
+      <p class="math-note">e.g. 64 filters over a 56×56 map → N = 64, M = 3136.</p>
+    </div>
+    <div class="depth">
+      <div class="dcard sh"><h3><span class="e">🔍</span>Shallow layers</h3><p>Each filter sees only a small patch → edges, color, fine texture. The raw material of <b>style</b>.</p></div>
+      <div class="dcard de"><h3><span class="e">🏛️</span>Deep layers</h3><p>Each filter sees a wide area → parts, layout, whole objects. The raw material of <b>content</b>.</p></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>08 · Feature map · F<sup>l</sup> ∈ ℝ<sup>N×M</sup></span>
+    <span>This small-vs-wide split is the tool we use next</span>
+  </footer>
+</section>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script>window.addEventListener('load',()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); });</script>
+</body>
+</html>

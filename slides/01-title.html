@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 01 · Title</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide.title { justify-content: center; align-items: center; text-align: center; }
+  .aurora-fallback {
+    position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background:
+      radial-gradient(ellipse 48% 56% at 22% 40%, rgba(45,91,122,0.34), transparent 60%),
+      radial-gradient(ellipse 46% 52% at 80% 58%, rgba(192,73,46,0.30), transparent 60%),
+      radial-gradient(ellipse 42% 46% at 52% 86%, rgba(164,123,46,0.24), transparent 62%),
+      radial-gradient(ellipse 34% 40% at 86% 24%, rgba(45,91,122,0.18), transparent 60%);
+    filter: blur(64px);
+  }
+  #hero.fx { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: auto; display: block; }
+  .hero { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 1640px; pointer-events: none; }
+  .hero .scrim {
+    position: absolute; inset: -60px -120px; z-index: -1;
+    background: radial-gradient(ellipse 60% 70% at 50% 50%, rgba(255,255,255,0.86), rgba(255,255,255,0.0) 72%);
+    filter: blur(8px);
+  }
+  .hero .eyebrow { font-size: 21px; letter-spacing: 0.3em; margin-bottom: 30px; }
+  .hero h1 { font-size: 132px; line-height: 0.98; letter-spacing: -0.05em; font-weight: 800; color: var(--fg); }
+  .hero h1 .hl { padding: 0 22px; border-radius: 16px; line-height: 1.14; }
+  .hero .cta-wrap { margin-top: 50px; pointer-events: auto; }
+  .hero .cta { padding: 24px 48px; font-size: 27px; }
+  .meta-row { margin-top: 60px; display: flex; justify-content: center; gap: 64px; }
+  .meta-row .cell { text-align: center; }
+  .meta-row .cell .k { font-size: 14px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--fg-quiet); margin-bottom: 8px; }
+  .meta-row .cell .v { font-size: 21px; font-weight: 600; color: var(--fg); letter-spacing: -0.01em; }
+  .hero-cap { position: absolute; left: 40px; bottom: 86px; z-index: 2; font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.06em; color: var(--fg-faint); pointer-events: none; }
+  .hero-cap b { color: var(--structure); } .hero-cap em { color: var(--style); font-style: normal; }
+</style>
+</head>
+<body>
+<section class="slide title no-aurora">
+  <div class="aurora-fallback"></div>
+  <canvas id="hero" class="fx"></canvas>
+
+  <header class="masthead">
+    <span class="paper-cite">P2 · Paper Presentation · Intro to Deep Learning</span>
+    <span class="slide-counter">01 / 32</span>
+  </header>
+
+  <div class="hero">
+    <div class="scrim"></div>
+    <p class="eyebrow fade-up"><span class="dot"></span> PAPER PRESENTATION &nbsp;·&nbsp; arXiv 1508.06576 &nbsp;·&nbsp; 2015</p>
+    <h1 class="fade-up delay-100">A Neural Algorithm<br>of <span class="hl">Artistic Style</span></h1>
+    <div class="cta-wrap fade-up delay-300">
+      <div class="cta">A frozen CNN separates content from style — then reassembles them →</div>
+    </div>
+    <div class="meta-row fade-up delay-500">
+      <div class="cell"><div class="k">Presenter</div><div class="v">Jungwook Kim · 22000168</div></div>
+      <div class="cell"><div class="k">Course</div><div class="v">Intro to Deep Learning · Spring 2026</div></div>
+      <div class="cell"><div class="k">Date</div><div class="v">May 21 · 2026</div></div>
+    </div>
+  </div>
+
+  <div class="hero-cap"><b>content — ordered grid</b> ↔ <em>style — swirling texture</em> &nbsp;·&nbsp; hover to disturb the field</div>
+
+  <footer class="foot">
+    <span>Gatys · Ecker · Bethge · University of Tübingen</span>
+    <span>30 min · 24 slides · live demos · Q&amp;A</span>
+  </footer>
+</section>
+
+<script src="../vendor/three.min.js"></script>
+<script src="../assets/widgets.js"></script>
+<script>
+  window.addEventListener('load', () => {
+    const c = document.getElementById('hero');
+    try { if (window.NST && window.THREE && c) NST.hero(c, { height: 1080 }); }
+    catch (e) { /* no WebGL → aurora-fallback remains */ }
+  });
+</script>
+</body>
+</html>

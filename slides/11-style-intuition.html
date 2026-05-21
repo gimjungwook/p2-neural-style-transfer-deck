@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 11 · Style = what goes together</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 126px; }
+  .row { margin-top: 22px; flex: 1; min-height: 0; display: flex; gap: 48px; align-items: center; }
+  .vg { width: 720px; flex: none; display: flex; flex-direction: column; gap: 16px; }
+  .vg-frame { border-radius: 20px; overflow: hidden; border: 3px solid var(--style-lo); box-shadow: 0 20px 54px -16px rgba(192,73,46,0.42); }
+  .vg-frame img { width: 100%; height: auto; display: block; }
+  .vg-cap { font-size: 20px; color: var(--fg-faint); font-weight: 600; }
+  .vg-cap b { color: var(--fg); font-weight: 700; }
+  .vg-tag { display: inline-flex; align-items: center; gap: 10px; font-size: 21px; font-weight: 700; color: var(--style); background: var(--style-bg); border: 2px solid var(--style-lo); border-radius: 999px; padding: 12px 22px; align-self: flex-start; }
+
+  .vg-text { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+  .analogy { font-size: 25px; margin: 0; }
+  .qline { font-family: var(--font-serif); font-style: italic; font-size: 34px; line-height: 1.3; color: var(--fg); margin-top: 26px; }
+  .qline .t-style { font-style: normal; }
+  .poles2 { margin-top: 26px; display: flex; gap: 18px; }
+  .p2 { flex: 1; border: 2px solid var(--border); border-radius: 18px; padding: 20px 24px; }
+  .p2.s1 { background: var(--structure-bg); border-color: var(--structure-lo); }
+  .p2.s2 { background: var(--style-bg); border-color: var(--style-lo); }
+  .p2 .ph { display: flex; align-items: center; gap: 10px; font-size: 22px; font-weight: 800; margin-bottom: 5px; }
+  .p2.s1 .ph { color: var(--structure); } .p2.s2 .ph { color: var(--style); }
+  .p2 .ph .e { font-size: 30px; }
+  .p2 p { font-size: 20px; color: var(--fg-muted); line-height: 1.38; font-weight: 500; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 4 · What "style" really means</span>
+    <span class="slide-counter">17 / 32</span>
+  </header>
+
+  <span class="eyebrow style"><span class="dot"></span> 🎨 STYLE IS A STATISTIC</span>
+  <h1 class="slide-title">"Van Gogh style" is not a star at a <span class="hl orange">coordinate</span>.</h1>
+
+  <div class="row">
+    <div class="vg">
+      <div class="vg-frame">
+        <img src="../assets/starry-night.jpg" alt="Vincent van Gogh, The Starry Night (1889) — swirling strokes and repeating curves across the whole sky" />
+      </div>
+      <div class="vg-cap"><b>Vincent van Gogh</b> · The Starry Night, 1889 · public domain</div>
+      <span class="vg-tag">🎨 We borrow the swirl — not where each star sits</span>
+    </div>
+
+    <div class="vg-text">
+      <div class="analogy">
+        Content is the <b>floor plan</b> of a room — what's placed where. Style is the <b>materials list</b> — how often wood grain, metal sheen, warm light show up <i>anywhere</i> in the room. Two rooms with the same list feel the same, even with the furniture arranged completely differently.
+      </div>
+
+      <p class="qline">So the question becomes: <span class="t-style">how often do two filters fire together?</span></p>
+
+      <div class="poles2">
+        <div class="p2 s1"><div class="ph"><span class="e">🗺️</span>Content asks</div><p>What is <b>where</b> — position matters.</p></div>
+        <div class="p2 s2"><div class="ph"><span class="e">🧶</span>Style asks</div><p>What appears <b>with what</b> — position is dropped.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>11 · Style = correlation, not position</span>
+    <span>Next: pin that down in one matrix</span>
+  </footer>
+</section>
+</body>
+</html>

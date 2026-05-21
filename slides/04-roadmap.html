@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 04 · Roadmap</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 132px; }
+  .answer {
+    margin-top: 8px; max-width: 1560px; border: 2px solid var(--border); border-radius: 22px;
+    background: linear-gradient(180deg,#fff,var(--paper-2)); padding: 38px 44px; box-shadow: var(--shadow-plate);
+  }
+  .answer .a-k { font-family: var(--font-mono); font-size: 16px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--synth); margin-bottom: 14px; }
+  .answer .a-t { font-size: 38px; line-height: 1.34; font-weight: 600; color: var(--fg); letter-spacing: -0.01em; }
+  .answer .a-t b { font-weight: 800; }
+
+  .journey { margin-top: 52px; }
+  .journey .jk { font-size: 18px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fg-faint); font-weight: 600; margin-bottom: 22px; }
+  .flow { display: flex; align-items: stretch; gap: 10px; flex-wrap: nowrap; }
+  .step { flex: 1; border-radius: 16px; border: 2px solid var(--border); padding: 22px 18px; display: flex; flex-direction: column; gap: 8px; background: #fff; }
+  .step .e { font-size: 40px; line-height: 1; }
+  .step .st { font-size: 22px; font-weight: 800; letter-spacing: -0.01em; color: var(--fg); line-height: 1.1; }
+  .step .sd { font-size: 17px; color: var(--fg-faint); line-height: 1.35; font-weight: 500; }
+  .step.struct { background: var(--structure-bg); border-color: var(--structure-lo); }
+  .step.struct .st { color: var(--structure); }
+  .step.style  { background: var(--style-bg); border-color: var(--style-lo); }
+  .step.style .st { color: var(--style); }
+  .step.synth  { background: var(--synth-bg); border-color: #C9A24E; }
+  .step.synth .st { color: var(--synth); }
+  .arr { align-self: center; font-size: 30px; color: var(--fg-quiet); flex: none; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">A Neural Algorithm of Artistic Style · Gatys et al. 2015</span>
+    <span class="slide-counter">05 / 32</span>
+  </header>
+
+  <span class="eyebrow synth fade-up"><span class="dot"></span> THE ANSWER, AND THE PLAN</span>
+
+  <div class="answer fade-up delay-100">
+    <div class="a-k">In one sentence</div>
+    <div class="a-t">Reuse a CNN trained for object recognition as a <b>frozen judge</b>, then change only the <b>pixels</b> of a new image until it scores high on both the photo's structure and the painting's texture.</div>
+  </div>
+
+  <div class="journey fade-up delay-300">
+    <div class="jk">The rest of the talk, end to end</div>
+    <div class="flow">
+      <div class="step synth"><span class="e">🔢</span><span class="st">Pixels</span><span class="sd">Image = a tensor of numbers</span></div>
+      <span class="arr">→</span>
+      <div class="step struct"><span class="e">🧠</span><span class="st">Layers</span><span class="sd">Shallow texture · deep structure</span></div>
+      <span class="arr">→</span>
+      <div class="step struct"><span class="e">📐</span><span class="st">Content</span><span class="sd">Match deep features</span></div>
+      <span class="arr">→</span>
+      <div class="step style"><span class="e">🎨</span><span class="st">Gram</span><span class="sd">Style = correlations</span></div>
+      <span class="arr">→</span>
+      <div class="step synth"><span class="e">⚖️</span><span class="st">α / β</span><span class="sd">Negotiate the two</span></div>
+      <span class="arr">→</span>
+      <div class="step synth"><span class="e">📉</span><span class="st">Optimize</span><span class="sd">Sculpt the pixels</span></div>
+      <span class="arr">→</span>
+      <div class="step"><span class="e">🌐</span><span class="st">Today</span><span class="sd">Diffusion · LoRA · ethics</span></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>04 · Roadmap</span>
+    <span>Two scores, one moving canvas</span>
+  </footer>
+</section>
+</body>
+</html>

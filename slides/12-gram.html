@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 12 · Gram Matrix</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 4 · Style = correlation, not position</span>
+    <span class="slide-counter">18 / 32</span>
+  </header>
+
+  <div class="whead" style="margin-top: 64px;">
+    <span class="eyebrow style"><span class="dot"></span> 🎨 THE HEART OF THE PAPER</span>
+    <h1 class="slide-title">Scramble the positions — the <span class="hl orange">Gram matrix</span> barely moves.</h1>
+    <p class="winstruct"><span class="k">LIVE</span> Hover a cell to read a filter pair · drag “scramble” to 100%.</p>
+  </div>
+
+  <div class="warea">
+    <div class="wscale" style="transform:scale(1.45)"><div id="w"></div></div>
+  </div>
+
+  <footer class="foot">
+    <span>12 · Gram matrix · Gᵢⱼ = Σₖ Fᵢₖ Fⱼₖ</span>
+    <span>Summing over positions throws location away — on purpose</span>
+  </footer>
+</section>
+<script src="../assets/widgets.js"></script>
+<script>window.addEventListener('load',()=>NST.gram(document.getElementById('w')));</script>
+</body>
+</html>

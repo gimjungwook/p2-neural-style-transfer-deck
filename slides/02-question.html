@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 02 · The Question</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide.q { justify-content: center; }
+  .qwrap { max-width: 1640px; }
+  .qkick { margin-bottom: 34px; }
+  .qbig { font-size: 86px; line-height: 1.08; letter-spacing: -0.04em; font-weight: 800; color: var(--fg); }
+  .qbig .hl { padding: 0 18px; border-radius: 14px; }
+  .qsub { margin-top: 40px; font-size: 28px; color: var(--fg-muted); font-weight: 500; line-height: 1.45; max-width: 1320px; }
+  .poles { margin-top: 64px; display: flex; gap: 28px; }
+  .pole { flex: 1; border: 2px solid var(--border); border-radius: 20px; padding: 30px 34px; }
+  .pole.s1 { background: var(--structure-bg); border-color: var(--structure-lo); }
+  .pole.s2 { background: var(--style-bg); border-color: var(--style-lo); }
+  .pole .ph { display: flex; align-items: center; gap: 14px; font-size: 26px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .pole.s1 .ph { color: var(--structure); } .pole.s2 .ph { color: var(--style); }
+  .pole .ph .e { font-size: 38px; }
+  .pole p { font-size: 23px; color: var(--fg-muted); line-height: 1.4; font-weight: 500; }
+</style>
+</head>
+<body>
+<section class="slide q">
+  <header class="masthead">
+    <span class="paper-cite">A Neural Algorithm of Artistic Style · Gatys et al. 2015</span>
+    <span class="slide-counter">02 / 32</span>
+  </header>
+
+  <div class="qwrap">
+    <p class="eyebrow qkick fade-up"><span class="dot"></span> THE WHOLE PAPER, IN ONE QUESTION</p>
+    <h1 class="qbig fade-up delay-100">Can a photo keep its own <span class="hl t-struct">structure</span>,<br>while wearing the <span class="hl t-style">brushstroke</span> of a completely different painter?</h1>
+    <p class="qsub fade-up delay-300">People have wanted this for decades. In 2015, three researchers turned this fuzzy wish into a precise, computable problem — and solved it without training a single new model.</p>
+
+    <div class="poles fade-up delay-500">
+      <div class="pole s1"><div class="ph"><span class="e">🏛️</span> Content</div><p>What is where — the layout and outlines we want to <b>keep</b>. Marked in cool blue all talk.</p></div>
+      <div class="pole s2"><div class="ph"><span class="e">🎨</span> Style</div><p>How it's painted — the texture and color we want to <b>borrow</b>. Marked in warm orange all talk.</p></div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>02 · The question</span>
+    <span>Keep the structure, swap the style</span>
+  </footer>
+</section>
+</body>
+</html>

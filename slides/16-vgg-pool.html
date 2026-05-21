@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 16 · Why VGG & Avg Pool</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 132px; }
+  .choices { margin-top: 48px; display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+  .ch { border: 2px solid var(--border); border-radius: 22px; padding: 36px 38px; background: #fff; }
+  .ch .e { font-size: 60px; line-height: 1; margin-bottom: 18px; }
+  .ch h3 { font-size: 34px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 14px; }
+  .ch p { font-size: 24px; color: var(--fg-muted); line-height: 1.5; font-weight: 500; }
+  .ch p + p { margin-top: 14px; }
+  .ch b { color: var(--fg); font-weight: 700; }
+  .ch .pill { display: inline-block; margin-top: 18px; font-family: var(--font-mono); font-size: 18px; padding: 8px 16px; border-radius: 999px; background: var(--paper-sink); color: var(--ink-soft); }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 6 · Two implementation choices</span>
+    <span class="slide-counter">24 / 32</span>
+  </header>
+
+  <span class="eyebrow"><span class="dot"></span> 🛠️ ARBITRARY-LOOKING, BUT NECESSARY</span>
+  <h1 class="slide-title">Why <span class="hl">VGG-19</span>, and why <span class="hl mint">average pooling</span>.</h1>
+
+  <div class="choices">
+    <div class="ch">
+      <div class="e">🧱</div>
+      <h3>Why VGG-19</h3>
+      <p>Its structure is <b>simple and sequential</b>, so it's easy to say "this layer is content, those are style."</p>
+      <p>Trained for object recognition, its deep layers are sensitive to <b>structure</b>, not exact pixels.</p>
+      <span class="pill">Networks with shortcuts (like ResNet) are harder to tune</span>
+    </div>
+    <div class="ch">
+      <div class="e">🌊</div>
+      <h3>Why average pooling</h3>
+      <p>Max pooling keeps only the single largest value — great for classification, but it sends the gradient to <b>one spiky spot</b>.</p>
+      <p>Average pooling spreads the gradient evenly, so edits stay <b>smooth</b>. For sculpting an image, smooth wins.</p>
+      <span class="pill">max = one student's grade · avg = the class average</span>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>16 · VGG-19 + average pooling</span>
+    <span>Each choice is what makes pixel optimization actually work</span>
+  </footer>
+</section>
+</body>
+</html>

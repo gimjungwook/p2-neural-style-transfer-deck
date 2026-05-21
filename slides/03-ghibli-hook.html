@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 03 · Ghibli hook</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 120px; overflow: hidden; }
+  .title-line { font-size: 56px; line-height: 1.05; letter-spacing: -0.035em; font-weight: 800; margin: 12px 0 12px; max-width: 1640px; }
+  .subtitle { font-size: 25px; color: var(--fg-muted); max-width: 1560px; line-height: 1.45; font-weight: 500; }
+
+  .ba { margin-top: 26px; margin-bottom: 20px; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  .frame {
+    position: relative; height: 100%; min-height: 0; max-width: 100%;
+    border-radius: 24px; overflow: hidden; border: 2px solid var(--style-lo); background: #f0f0f0;
+    box-shadow: 0 18px 60px rgba(192,73,46,0.16);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .frame img { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; display: block; }
+  .frame .tag {
+    position: absolute; top: 18px; left: 18px; z-index: 2;
+    font-size: 17px; font-weight: 700; padding: 8px 16px; border-radius: 999px;
+    background: #0a0a0a; color: #fff; backdrop-filter: blur(4px);
+  }
+  .factbar { margin-bottom: 56px; display: flex; gap: 16px; align-items: stretch; }
+  .chip {
+    flex: 1; background: var(--bg-card); border: 2px solid var(--border); border-radius: 16px;
+    padding: 16px 22px; font-size: 19px; line-height: 1.4; color: var(--fg-muted); font-weight: 500;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .chip .e { font-size: 30px; }
+  .chip strong { color: var(--fg); font-weight: 700; }
+  .chip.hot { border-color: rgba(192,73,46,0.45); }
+  .src-credit { margin-top: 8px; font-size: 16px; font-weight: 500; color: var(--fg-quiet); }
+  .src-credit b { color: var(--fg-faint); font-weight: 600; }
+</style>
+</head>
+<body>
+<section class="slide ghibli-hook">
+  <header class="masthead">
+    <span class="paper-cite">A Neural Algorithm of Artistic Style · Gatys et al. 2015</span>
+    <span class="slide-counter">03 / 32</span>
+  </header>
+
+  <span class="eyebrow fade-up"><span class="dot"></span> ✨ A FAMILIAR EXAMPLE</span>
+  <h1 class="title-line fade-up delay-100">You turned your photo into <span class="hl orange">Studio Ghibli</span> on ChatGPT — how is that even possible? 🌀</h1>
+  <p class="subtitle fade-up delay-200">In March 2025 the whole internet did it. Strip the magic away, and it's the exact question this 2015 paper first answered.</p>
+  <p class="src-credit fade-up delay-200"><b>Real-world trend:</b> OpenAI GPT-4o image generation, viral March 2025 — a real photo re-rendered in Studio-Ghibli style. Coverage: CNN, Fortune, The Verge.</p>
+
+  <div class="ba fade-up delay-300">
+    <div class="frame">
+      <span class="tag">🐱 real ChatGPT result · 2025 Ghibli trend</span>
+      <img src="../assets/ghibli-cat-example.webp?v=1" alt="A pet cat: real photo and the same cat re-rendered in Studio Ghibli style by ChatGPT, from the viral 2025 trend" />
+    </div>
+  </div>
+
+  <div class="factbar fade-up delay-500">
+    <div class="chip hot"><span class="e">🔥</span><span><strong>"our GPUs are melting"</strong> — Sam Altman, OpenAI CEO, Mar 2025</span></div>
+    <div class="chip"><span class="e">🧩</span><span>Same idea, same goal — <strong>keep the structure, swap the style.</strong></span></div>
+    <div class="chip"><span class="e">⏪</span><span>The trick is <strong>10 years old.</strong> This paper is where it began.</span></div>
+  </div>
+
+  <footer class="foot">
+    <span>03 · Why this matters today</span>
+    <span>From a viral trend back to the source</span>
+  </footer>
+</section>
+</body>
+</html>

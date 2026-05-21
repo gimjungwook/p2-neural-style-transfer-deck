@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 19 · Modern Lineage</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 132px; }
+  .tline { margin-top: 26px; display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; }
+  .tline .ti { flex: 1; border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; background: #fff; }
+  .tline .ti .y { font-family: var(--font-mono); font-size: 16px; color: var(--style); font-weight: 700; }
+  .tline .ti .d { font-size: 19px; color: var(--fg-muted); font-weight: 600; margin-top: 2px; }
+  .tline .ar { color: var(--fg-quiet); font-size: 24px; flex: none; }
+  .cmp { margin-top: 30px; }
+  .connect { margin-top: 26px; text-align: center; font-family: var(--font-serif); font-style: italic; font-size: 27px; color: var(--ink-soft); line-height: 1.4; }
+  .connect b { font-style: normal; color: var(--synth); }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 7 · How it relates to today</span>
+    <span class="slide-counter">28 / 32</span>
+  </header>
+
+  <span class="eyebrow"><span class="dot"></span> 🌐 SAME PROBLEM, DIFFERENT MECHANISM</span>
+  <h1 class="slide-title">The conceptual <span class="hl">ancestor</span> of style-controlled generation.</h1>
+
+  <div class="tline">
+    <div class="ti"><div class="y">2015</div><div class="d">Gatys · tweak the image, dot by dot</div></div>
+    <span class="ar">→</span>
+    <div class="ti"><div class="y">2016</div><div class="d">One-pass · real-time</div></div>
+    <span class="ar">→</span>
+    <div class="ti"><div class="y">2017</div><div class="d">AdaIN · any style instantly</div></div>
+    <span class="ar">→</span>
+    <div class="ti"><div class="y">2022+</div><div class="d">Diffusion · LoRA</div></div>
+  </div>
+
+  <div class="cmp">
+    <div class="ccard gatys">
+      <h4>Gatys (2015)</h4>
+      <ul>
+        <li>Tweaks one image, dot by dot</li>
+        <li>Trains nothing — VGG stays fixed</li>
+        <li>One style example is enough</li>
+        <li>Slow, but easy to understand</li>
+      </ul>
+    </div>
+    <div class="ccard modern">
+      <h4>Diffusion · LoRA (today)</h4>
+      <ul>
+        <li>Changes the image-maker itself</li>
+        <li>Uses huge data or what it already learned</li>
+        <li>LoRA adds a small style “add-on”</li>
+        <li>Fast and flexible, but harder to look inside</li>
+      </ul>
+    </div>
+  </div>
+
+  <p class="connect">The thread through all of them: <b>inside the network, separate what-it-is from how-it-looks, then recombine.</b></p>
+
+  <footer class="foot">
+    <span>19 · Modern lineage</span>
+    <span>Mechanisms change · the idea persists</span>
+  </footer>
+</section>
+</body>
+</html>

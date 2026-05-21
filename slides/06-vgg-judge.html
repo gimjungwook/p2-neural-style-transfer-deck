@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 06 · VGG is a Judge</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 132px; }
+  .judge-row { margin-top: 48px; display: flex; gap: 26px; }
+  .jcard { flex: 1; border: 2px solid var(--border); border-radius: 22px; padding: 34px 34px 36px; background: #fff; }
+  .jcard .e { font-size: 64px; line-height: 1; margin-bottom: 18px; }
+  .jcard h3 { font-size: 32px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 10px; }
+  .jcard p { font-size: 23px; color: var(--fg-muted); line-height: 1.45; font-weight: 500; }
+  .jcard.frozen { background: var(--structure-bg); border-color: var(--structure-lo); }
+  .jcard.frozen h3 { color: var(--structure); }
+  .jcard.canvas { background: var(--synth-bg); border-color: #C9A24E; }
+  .jcard.canvas h3 { color: var(--synth); }
+  .analogy { max-width: 1640px; font-size: 29px; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 1–2 · The mental picture for the whole talk</span>
+    <span class="slide-counter">08 / 32</span>
+  </header>
+
+  <span class="eyebrow fade-up"><span class="dot"></span> 🧊 THE KEY REFRAMING</span>
+  <h1 class="slide-title fade-up delay-100">VGG is the <span class="hl">judge</span>, not the painter.</h1>
+
+  <div class="analogy fade-up delay-200">
+    The generated image is an unfinished <b>canvas</b>. The frozen network is a <b>judge</b> that keeps scoring two things — "does this match the photo's structure?" and "does this match the painting's texture?" The algorithm reads the scores and nudges the canvas. The judge never changes; only the canvas does.
+  </div>
+
+  <div class="judge-row fade-up delay-300">
+    <div class="jcard frozen"><div class="e">❄️</div><h3>Network frozen</h3><p>VGG-19 was trained for object recognition, then locked. It learns nothing here — its weights never move.</p></div>
+    <div class="jcard"><div class="e">📝</div><h3>Two scores</h3><p>One score for shape (does it match the photo), one for texture (does it match the painting). Together they make the total score.</p></div>
+    <div class="jcard canvas"><div class="e">🖌️</div><h3>Pixels change</h3><p>We send the correction back into the image and nudge its dots until both scores are good.</p></div>
+  </div>
+
+  <footer class="foot">
+    <span>06 · Training vs optimization</span>
+    <span>Every equation ahead is just "how the judge scores"</span>
+  </footer>
+</section>
+</body>
+</html>

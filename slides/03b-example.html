@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 03b · Content + Style = Result</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 128px; }
+  .trip { margin-top: 26px; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 20px; }
+  .fig { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .fig .frame { border-radius: 16px; overflow: hidden; border: 3px solid var(--border); box-shadow: var(--shadow-plate); background: #f0f0f0; }
+  /* height fixed, width follows the image → card hugs the photo, no empty space */
+  .fig .frame img { display: block; height: 432px; width: auto; }
+  .fig.style .frame img { height: 432px; }
+  .fig.content .frame { border-color: var(--structure-lo); }
+  .fig.style .frame { border-color: var(--style-lo); }
+  .fig.result .frame { border-color: #C9A24E; box-shadow: 0 22px 56px -14px rgba(164,123,46,0.5); }
+  .fig .lab { display: flex; align-items: center; gap: 10px; font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
+  .fig .lab .e { font-size: 28px; }
+  .fig.content .lab { color: var(--structure); }
+  .fig.style .lab { color: var(--style); }
+  .fig.result .lab { color: var(--synth); }
+  .fig .sub { font-size: 17px; color: var(--fg-faint); font-weight: 600; margin-top: -6px; }
+  .op { font-size: 60px; font-weight: 800; color: var(--fg-quiet); flex: none; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">A Neural Algorithm of Artistic Style · Gatys et al. 2015 · Figure 2</span>
+    <span class="slide-counter">04 / 32</span>
+  </header>
+
+  <span class="eyebrow synth"><span class="dot"></span> ✦ THE GOAL, IN ONE PICTURE</span>
+  <h1 class="slide-title">Keep the <span class="hl">structure</span>, borrow the <span class="hl orange">brushstrokes</span>.</h1>
+
+  <div class="trip">
+    <div class="fig content">
+      <div class="frame"><img src="../assets/paper-figures/crops/example-content-clean.png" alt="Photo of Tübingen — the content image"></div>
+      <div class="lab"><span class="e">🏞️</span>Content</div>
+      <div class="sub">a photo (Tübingen)</div>
+    </div>
+    <div class="op">+</div>
+    <div class="fig style">
+      <div class="frame"><img src="../assets/starry-night.jpg" alt="Van Gogh, The Starry Night — the style image"></div>
+      <div class="lab"><span class="e">🎨</span>Style</div>
+      <div class="sub">a painting (Starry Night)</div>
+    </div>
+    <div class="op">=</div>
+    <div class="fig result">
+      <div class="frame"><img src="../assets/paper-figures/crops/example-result-clean.png" alt="The photo rendered in Starry Night style — the generated result"></div>
+      <div class="lab"><span class="e">✨</span>Result</div>
+      <div class="sub">generated image</div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <span>04 · Content + style = result</span>
+    <span>Same buildings and river — every brushstroke is Van Gogh's</span>
+  </footer>
+</section>
+</body>
+</html>

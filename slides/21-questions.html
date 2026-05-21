@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 21 · Discussion questions</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 120px; }
+  .qsub { font-size: 22px; color: var(--fg-muted); font-weight: 500; margin-top: 8px; }
+  .qsub b { color: var(--fg); font-weight: 700; }
+  .qgrid { margin-top: 26px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 34px; }
+  .qc { display: grid; grid-template-columns: 3.2rem 1fr; gap: 14px; padding: 13px 4px; border-bottom: 1px solid var(--border); align-items: start; }
+  .qc .qn { font-family: var(--font-mono); font-size: 21px; font-weight: 800; color: var(--style); }
+  .qc .qq { font-size: 21px; font-weight: 700; color: var(--fg); line-height: 1.22; }
+  .qc .qa { font-size: 18px; color: var(--fg-faint); line-height: 1.32; font-weight: 500; margin-top: 4px; }
+  .qc .qa b { color: var(--fg-muted); font-weight: 700; }
+  .qc.last { border: none; align-items: center; }
+  .qc.last .qq { color: var(--synth); }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 7 · LMS discussion on this paper</span>
+    <span class="slide-counter">21 / 32</span>
+  </header>
+
+  <span class="eyebrow"><span class="dot"></span> 💬 QUESTIONS FROM THE DISCUSSION</span>
+  <h1 class="slide-title">The class's questions, grouped into <span class="hl">seven</span>.</h1>
+  <p class="qsub">Around thirty questions came in. I've woven each one in next to its concept — so this is a <b>quick map</b>, not a new lecture.</p>
+
+  <div class="qgrid">
+    <div class="qc"><div class="qn">Q1</div><div><div class="qq">Must we use a CNN pretrained for object recognition? Would another architecture do better?</div><div class="qa">No — any net with strong hierarchical vision works; VGG is just <b>convenient</b>.</div></div></div>
+    <div class="qc"><div class="qn">Q2</div><div><div class="qq">Is content really separable from style, or are they entangled in human perception?</div><div class="qa">It's a <b>practical, computational</b> split — not a clean philosophical one.</div></div></div>
+    <div class="qc"><div class="qn">Q3</div><div><div class="qq">What are the limits of the Gram matrix — and why average pooling, not max?</div><div class="qa">Gram keeps texture but <b>loses layout</b>; average pooling spreads the gradient → smoother.</div></div></div>
+    <div class="qc"><div class="qn">Q4</div><div><div class="qq">A video is a sequence of images — can this work on video in practice?</div><div class="qa">Yes, but it needs <b>temporal coherence</b>, or the texture flickers.</div></div></div>
+    <div class="qc"><div class="qn">Q5</div><div><div class="qq">Is the popular Ghibli-style generation (or LoRA) based on the same principle?</div><div class="qa">Same goal, different mechanism — they <b>change the model</b>, not one image.</div></div></div>
+    <div class="qc"><div class="qn">Q6</div><div><div class="qq">Can the same idea separate content and style in non-visual data, like music or voice?</div><div class="qa">Possible — but it needs <b>its own representations</b>, not the image Gram.</div></div></div>
+    <div class="qc"><div class="qn">Q7</div><div><div class="qq">How does this affect artists — credit, income, creativity? And can results be more consistent?</div><div class="qa">Big access gains; real <b>credit, consent, income</b> issues; consistency is still weak.</div></div></div>
+    <div class="qc last"><div class="qn">↳</div><div><div class="qq">Ask me to go deeper on any one.</div></div></div>
+  </div>
+
+  <footer class="foot">
+    <span>21 · Discussion questions · grouped by theme</span>
+    <span>Each was placed right after its concept</span>
+  </footer>
+</section>
+</body>
+</html>

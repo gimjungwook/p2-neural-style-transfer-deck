@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 17 · Full Pipeline</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 130px; }
+  .pipe { margin-top: 44px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .arrow { font-size: 46px; color: var(--fg-quiet); flex: none; }
+  .inputs { display: flex; flex-direction: column; gap: 14px; }
+  .ibox { display: flex; align-items: center; gap: 14px; border: 2px solid var(--border); border-radius: 16px; padding: 16px 22px; background: #fff; min-width: 330px; }
+  .ibox .e { font-size: 38px; }
+  .ibox .t { font-size: 24px; font-weight: 800; }
+  .ibox .s { font-size: 17px; color: var(--fg-faint); font-weight: 600; }
+  .ibox.s1 { background: var(--structure-bg); border-color: var(--structure-lo); } .ibox.s1 .t { color: var(--structure); }
+  .ibox.s2 { background: var(--style-bg); border-color: var(--style-lo); } .ibox.s2 .t { color: var(--style); }
+  .ibox.s3 { background: var(--synth-bg); border-color: #C9A24E; } .ibox.s3 .t { color: var(--synth); }
+  .vgg { border: 2px solid var(--structure); border-radius: 22px; padding: 40px 30px; background: #fff; text-align: center; box-shadow: var(--shadow-plate); }
+  .vgg .e { font-size: 56px; } .vgg .t { font-size: 28px; font-weight: 800; margin-top: 8px; } .vgg .s { font-size: 17px; color: var(--style); font-weight: 700; margin-top: 6px; letter-spacing: 0.04em; }
+  .lossbox { border: 2px solid var(--border-strong); border-radius: 22px; padding: 30px 34px; background: #0a0a0a; color: #fff; text-align: center; }
+  .lossbox .lt { font-size: 22px; font-weight: 700; letter-spacing: 0.02em; }
+  .lossbox .eq { font-size: 27px; font-weight: 800; margin-top: 10px; }
+  .lossbox .eq .c { color: #8fb8ff; } .lossbox .eq .st { color: #ffb27a; }
+  .gradbox { border: 2px dashed var(--synth); border-radius: 22px; padding: 30px 30px; background: var(--synth-bg); text-align: center; }
+  .gradbox .e { font-size: 44px; } .gradbox .t { font-size: 24px; font-weight: 800; color: var(--synth); margin-top: 6px; }
+
+  .loopbar { margin-top: 40px; display: flex; align-items: center; justify-content: center; gap: 16px; }
+  .loopbar .lp { display: inline-flex; align-items: center; gap: 14px; background: var(--paper-2); border: 1px solid var(--line); border-radius: 999px; padding: 16px 30px; font-size: 23px; font-weight: 600; color: var(--ink-soft); }
+  .loopbar .lp .e { font-size: 30px; }
+  .loopbar .lp b { color: var(--synth); font-weight: 800; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 6 · Every part in one picture</span>
+    <span class="slide-counter">25 / 32</span>
+  </header>
+
+  <span class="eyebrow synth"><span class="dot"></span> 🔁 THE WHOLE LOOP</span>
+  <h1 class="slide-title">Three images, <span class="hl mint">one frozen network</span>, one moving image.</h1>
+
+  <div class="pipe">
+    <div class="inputs">
+      <div class="ibox s1"><span class="e">🏞️</span><div><div class="t">p · content</div><div class="s">→ fixed target P<sup>l</sup></div></div></div>
+      <div class="ibox s2"><span class="e">🎨</span><div><div class="t">a · style</div><div class="s">→ fixed targets A<sup>l</sup></div></div></div>
+      <div class="ibox s3"><span class="e">🌫️</span><div><div class="t">x · generated</div><div class="s">→ live F<sup>l</sup>, G<sup>l</sup></div></div></div>
+    </div>
+    <span class="arrow">→</span>
+    <div class="vgg"><div class="e">❄️</div><div class="t">VGG-19</div><div class="s">WEIGHTS FROZEN</div></div>
+    <span class="arrow">→</span>
+    <div class="lossbox"><div class="lt">total loss</div><div class="eq"><span class="c">α·content</span> + <span class="st">β·style</span></div></div>
+    <span class="arrow">→</span>
+    <div class="gradbox"><div class="e">📉</div><div class="t">∂L / ∂x</div></div>
+  </div>
+
+  <div class="loopbar">
+    <div class="lp"><span class="e">🖌️</span> The gradient flows <b>into the pixels of x</b>, not the weights — then the loop repeats ↺</div>
+  </div>
+
+  <footer class="foot">
+    <span>17 · Full pipeline</span>
+    <span>Close the loop a few hundred times → the result</span>
+  </footer>
+</section>
+</body>
+</html>

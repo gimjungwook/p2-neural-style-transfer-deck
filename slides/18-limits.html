@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 18 · Four Limitations</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 132px; }
+  .lim { margin-top: 44px; display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+  .lc { display: flex; gap: 22px; border: 2px solid var(--border); border-radius: 20px; padding: 28px 32px; background: #fff; align-items: flex-start; }
+  .lc .e { font-size: 50px; line-height: 1; flex: none; }
+  .lc h3 { font-size: 28px; font-weight: 800; letter-spacing: -0.01em; margin-bottom: 6px; }
+  .lc p { font-size: 22px; color: var(--fg-muted); line-height: 1.42; font-weight: 500; }
+  .lc b { color: var(--fg); font-weight: 700; }
+  .lc .n { font-family: var(--font-mono); font-size: 16px; color: var(--style); font-weight: 700; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 7 · Honest limits</span>
+    <span class="slide-counter">27 / 32</span>
+  </header>
+
+  <span class="eyebrow style"><span class="dot"></span> ⚠️ NAMING THE LIMITS = UNDERSTANDING IT</span>
+  <h1 class="slide-title">A foundational paper — but four <span class="hl orange">real limits</span>.</h1>
+
+  <div class="lim">
+    <div class="lc"><span class="e">🐌</span><div><div class="n">01</div><h3>Slow</h3><p>Every image needs <b>hundreds of optimization steps</b> — unlike today's one-pass generators.</p></div></div>
+    <div class="lc"><span class="e">🎭</span><div><div class="n">02</div><h3>Narrow style definition</h3><p>The Gram matrix captures texture and color, but <b>not composition, symbolism, or intent</b>.</p></div></div>
+    <div class="lc"><span class="e">📹</span><div><div class="n">03</div><h3>No video directly</h3><p>Doing each frame on its own makes the texture <b>flicker</b> — you need extra rules to keep frames steady.</p></div></div>
+    <div class="lc"><span class="e">🔗</span><div><div class="n">04</div><h3>Never fully separable</h3><p>Even the authors claim only a <b>useful, approximate split</b> of content and style.</p></div></div>
+  </div>
+
+  <footer class="foot">
+    <span>18 · Four limitations</span>
+    <span>The honest version of "what it cannot do"</span>
+  </footer>
+</section>
+</body>
+</html>

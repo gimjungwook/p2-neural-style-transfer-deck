@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 05 · Image = Tensor</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .whead { margin-top: 44px; }   /* lift the title group up, give the widget more room */
+  #w .px-stage { gap: 30px; align-items: center; }
+  #w .px-side { display: flex; flex-direction: column; gap: 50px; align-items: center; }
+  /* fixed-size readout so hovering never reflows the layout */
+  #w .px-read { width: 360px; height: 78px; align-items: center; justify-content: center; gap: 18px; }
+  #w .px-vals { width: 250px; height: 58px; display: flex; flex-direction: column; justify-content: center; }
+  #w .px-channels { padding: 0; gap: 18px; perspective: none; }
+  #w .px-channels .px-ch, #w .px-channels .px-ch:hover { transform: none; }   /* flat — no 3D tilt */
+  #w .px-channels .px-ch canvas { width: 104px; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 1 · What is an image to a computer</span>
+    <span class="slide-counter">07 / 32</span>
+  </header>
+
+  <div class="whead">
+    <span class="eyebrow synth"><span class="dot"></span> 🔢 START AT THE BOTTOM</span>
+    <h1 class="slide-title">A pixel is just <span class="hl orange">three numbers</span>.</h1>
+    <p class="winstruct"><span class="k">LIVE</span> Hover any pixel — its red, green, blue values show on the right.</p>
+  </div>
+
+  <div class="warea">
+    <div class="wscale" style="transform:scale(1.6)"><div id="w"></div></div>
+  </div>
+
+  <footer class="foot">
+    <span>05 · Image = a grid of numbers (H × W × 3)</span>
+    <span>At this level, shape and style are still mixed together</span>
+  </footer>
+</section>
+<script src="../assets/widgets.js"></script>
+<script>window.addEventListener('load',()=>NST.pixelTensor(document.getElementById('w')));</script>
+</body>
+</html>

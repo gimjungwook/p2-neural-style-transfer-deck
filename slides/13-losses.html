@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 13 · Style & Total Loss</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<link rel="stylesheet" href="../vendor/katex/katex.min.css">
+<style>
+  .slide { padding-top: 116px; }
+  .lsteps { margin-top: 24px; display: flex; flex-direction: column; gap: 18px; }
+  .lrow { display: grid; grid-template-columns: 60px 1fr auto; gap: 30px; align-items: center; border: 2px solid var(--border); border-radius: 20px; padding: 26px 36px; background: #fff; }
+  .lrow.style { background: var(--style-bg); border-color: var(--style-lo); }
+  .lrow.synth { background: var(--synth-bg); border-color: #C9A24E; }
+  .badge { width: 54px; height: 54px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 27px; font-weight: 800; color: #fff; }
+  .lrow.style .badge { background: var(--style); }
+  .lrow.synth .badge { background: var(--synth); }
+  .idea { font-size: 31px; font-weight: 800; letter-spacing: -0.02em; color: var(--fg); line-height: 1.12; }
+  .idea .e { margin-right: 10px; }
+  .nb { font-size: 20px; color: var(--fg-muted); font-weight: 500; margin-top: 8px; line-height: 1.4; max-width: 1000px; }
+  .nb b { color: var(--fg); font-weight: 700; }
+  .nb .dim { color: var(--fg-quiet); }
+  .math { justify-self: end; }
+  .math .math-block { margin: 0; padding: 14px 22px; background: var(--bg-elevated); }
+  .math .math-block .katex { font-size: 1.5em; color: var(--ink); }
+
+  /* α/β balance bar — fills the lower space and previews the live demo next */
+  .balance { margin-top: 22px; border: 2px solid var(--border); border-radius: 20px; padding: 22px 36px 26px; background: linear-gradient(180deg, #fff, var(--paper-2)); }
+  .bl-row { display: flex; justify-content: space-between; font-size: 22px; font-weight: 800; letter-spacing: -0.01em; }
+  .bl-a { color: var(--structure); } .bl-b { color: var(--style); }
+  .bl-bar { position: relative; height: 14px; border-radius: 8px; margin: 14px 0 34px; background: linear-gradient(90deg, var(--structure), var(--synth) 52%, var(--style)); box-shadow: inset 0 0 0 1px rgba(0,0,0,0.04); }
+  .bl-mark { position: absolute; left: 50%; top: 16px; transform: translateX(-50%); font-size: 16px; font-weight: 700; color: var(--fg-muted); white-space: nowrap; }
+  .bl-mark::before { content: "▲"; position: absolute; left: 50%; top: -19px; transform: translateX(-50%); color: var(--synth); font-size: 16px; }
+  .bl-note { font-size: 19px; color: var(--fg-faint); font-weight: 500; line-height: 1.45; }
+  .bl-note b { color: var(--fg-muted); font-weight: 700; }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 5 · Turning style into one number</span>
+    <span class="slide-counter">20 / 32</span>
+  </header>
+
+  <span class="eyebrow synth"><span class="dot"></span> ⚖️ THREE SMALL STEPS</span>
+  <h1 class="slide-title">From a texture table to <span class="hl">one score</span>.</h1>
+
+  <div class="lsteps">
+    <div class="lrow style">
+      <div class="badge">1</div>
+      <div>
+        <div class="idea"><span class="e">📊</span>How different are the two texture tables?</div>
+        <div class="nb">Compare our table <b>G</b> with the painting's table <b>A</b>. Square every gap and add them up. <span class="dim">(Then ÷ a scaling factor, so big layers don't dominate.)</span></div>
+      </div>
+      <div class="math"><div class="math-block">$$ E_l = \sum_{i,j}\left(G_{ij}^{l} - A_{ij}^{l}\right)^2 $$</div></div>
+    </div>
+
+    <div class="lrow style">
+      <div class="badge">2</div>
+      <div>
+        <div class="idea"><span class="e">📚</span>Blend several layers — fine and coarse.</div>
+        <div class="nb">Shallow layers carry <b>fine strokes</b>; deep layers carry <b>big patterns</b>. We add them up with weights <b>w</b>.</div>
+      </div>
+      <div class="math"><div class="math-block">$$ \mathcal{L}_{style} = \sum_{l} w_l\, E_l $$</div></div>
+    </div>
+
+    <div class="lrow synth">
+      <div class="badge">3</div>
+      <div>
+        <div class="idea"><span class="e">🎛️</span>Add content and style — then turn the dial.</div>
+        <div class="nb"><b>α</b> favors the photo's structure; <b>β</b> favors the painting's texture. Their ratio sets the final look.</div>
+      </div>
+      <div class="math"><div class="math-block">$$ \mathcal{L}_{total} = \alpha\,\mathcal{L}_{content} + \beta\,\mathcal{L}_{style} $$</div></div>
+    </div>
+  </div>
+
+  <div class="balance">
+    <div class="bl-row"><span class="bl-a">◀ α · keep the structure</span><span class="bl-b">β · borrow the texture ▶</span></div>
+    <div class="bl-bar"><span class="bl-mark">balanced result</span></div>
+    <div class="bl-note">Most good results sit in the <b>balanced middle</b>. In the paper the dial lands near <b>α/β ≈ 10⁻³–10⁻⁴</b> — and we'll feel that trade-off live on the next slide.</div>
+  </div>
+
+  <footer class="foot">
+    <span>20 · one-layer score → all layers → total</span>
+    <span>A simple sum that hides a tug-of-war</span>
+  </footer>
+</section>
+<script src="../vendor/katex/katex.min.js"></script>
+<script src="../vendor/katex/auto-render.min.js"></script>
+<script>window.addEventListener('load',()=>{ if(window.renderMathInElement) renderMathInElement(document.body,{delimiters:[{left:'$$',right:'$$',display:true},{left:'$',right:'$',display:false}],throwOnError:false}); });</script>
+</body>
+</html>

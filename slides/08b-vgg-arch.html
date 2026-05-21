@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 08b · VGG-19 architecture</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+<style>
+  .slide { padding-top: 128px; }
+  .vsub { font-size: 24px; color: var(--fg-muted); font-weight: 500; margin-top: 8px; max-width: 1560px; line-height: 1.4; }
+  .vsub b { color: var(--fg); font-weight: 700; }
+
+  .arch { margin-top: 30px; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .vblk { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .vbar-wrap { height: 320px; display: flex; align-items: flex-end; }
+  .vbar { border-radius: 8px 8px 4px 4px; position: relative; box-shadow: 0 6px 18px -8px rgba(0,0,0,0.25); display: flex; align-items: flex-start; justify-content: center; }
+  .vbar .conv-tag { font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: rgba(255,255,255,0.92); margin-top: 8px; }
+  .vname { font-size: 22px; font-weight: 800; color: var(--fg); letter-spacing: -0.01em; }
+  .vch { font-family: var(--font-mono); font-size: 15px; color: var(--fg-faint); margin-top: -6px; }
+  .vdet { font-size: 17px; color: var(--fg-muted); font-weight: 600; text-align: center; max-width: 120px; line-height: 1.2; }
+  .vspatial { font-family: var(--font-mono); font-size: 13px; color: var(--fg-quiet); }
+  .vpool { align-self: flex-start; margin-top: 150px; font-family: var(--font-mono); font-size: 14px; color: var(--fg-quiet); writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: 0.1em; }
+
+  .vfc { align-self: center; margin-left: 10px; border: 2px dashed var(--style-lo); border-radius: 16px; padding: 22px 22px; text-align: center; background: var(--style-bg); position: relative; }
+  .vfc .sc { font-size: 40px; }
+  .vfc .ft { font-size: 20px; font-weight: 800; color: var(--style); margin-top: 4px; }
+  .vfc .fd { font-size: 16px; color: var(--fg-muted); font-weight: 600; margin-top: 2px; }
+
+  .vspectrum { margin: 8px auto 0; max-width: 1180px; display: flex; align-items: center; gap: 14px; font-size: 17px; font-weight: 700; }
+  .vspectrum .grad { flex: 1; height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--style), var(--synth), var(--structure)); }
+  .vspectrum .sl { color: var(--style); } .vspectrum .sr { color: var(--structure); }
+
+  .chips { margin-top: 26px; display: flex; gap: 16px; }
+  .chip { flex: 1; display: flex; align-items: center; gap: 14px; border: 2px solid var(--border); border-radius: 16px; padding: 18px 24px; font-size: 20px; font-weight: 500; color: var(--fg-muted); line-height: 1.35; }
+  .chip .e { font-size: 30px; flex: none; }
+  .chip b { color: var(--fg); font-weight: 700; }
+  .chip.cut { border-color: var(--style-lo); background: var(--style-bg); }
+</style>
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 2 · The net this paper reuses</span>
+    <span class="slide-counter">12 / 32</span>
+  </header>
+
+  <span class="eyebrow structure"><span class="dot"></span> 🧱 WHAT IS VGG-19?</span>
+  <h1 class="slide-title">Just the <span class="hl">filter → feature map</span> trick, stacked 19 times.</h1>
+  <p class="vsub">Oxford's <b>Visual Geometry Group</b>, 2014. <b>19 layers with weights</b> = 16 stacked filters + 3 classifier layers. Each block's output is the next block's input, so it climbs from simple to complex.</p>
+
+  <div class="arch">
+    <div class="vblk">
+      <div class="vbar-wrap"><div class="vbar" style="width:50px;height:300px;background:#C0492E"><span class="conv-tag">×2</span></div></div>
+      <div class="vname">conv1</div><div class="vch">64 ch · 224²</div>
+      <div class="vdet">edges · color</div>
+    </div>
+    <div class="vpool">pool ↓</div>
+    <div class="vblk">
+      <div class="vbar-wrap"><div class="vbar" style="width:64px;height:240px;background:#CC7A4A"><span class="conv-tag">×2</span></div></div>
+      <div class="vname">conv2</div><div class="vch">128 ch · 112²</div>
+      <div class="vdet">corners · curves</div>
+    </div>
+    <div class="vpool">pool ↓</div>
+    <div class="vblk">
+      <div class="vbar-wrap"><div class="vbar" style="width:84px;height:182px;background:#A4823E"><span class="conv-tag">×4</span></div></div>
+      <div class="vname">conv3</div><div class="vch">256 ch · 56²</div>
+      <div class="vdet">motifs · parts</div>
+    </div>
+    <div class="vpool">pool ↓</div>
+    <div class="vblk">
+      <div class="vbar-wrap"><div class="vbar" style="width:112px;height:134px;background:#5C7E94"><span class="conv-tag">×4</span></div></div>
+      <div class="vname">conv4</div><div class="vch">512 ch · 28²</div>
+      <div class="vdet">object parts</div>
+    </div>
+    <div class="vpool">pool ↓</div>
+    <div class="vblk">
+      <div class="vbar-wrap"><div class="vbar" style="width:124px;height:96px;background:#2D5B7A"><span class="conv-tag">×4</span></div></div>
+      <div class="vname">conv5</div><div class="vch">512 ch · 14²</div>
+      <div class="vdet">objects · scenes</div>
+    </div>
+    <div class="vfc">
+      <div class="sc">✂️</div>
+      <div class="ft">FC ×3</div>
+      <div class="fd">classifier<br>dropped</div>
+    </div>
+  </div>
+
+  <div class="vspectrum">
+    <span class="sl">🎨 style draws from shallow</span>
+    <span class="grad"></span>
+    <span class="sr">deep gives content 🏛️</span>
+  </div>
+
+  <div class="chips">
+    <div class="chip"><span class="e">📐</span><span>Bar <b>height</b> = image size (224→14, shrinks); <b>width</b> = number of filters (64→512, grows). Pooling trades <b>"where" for "what."</b></span></div>
+    <div class="chip cut"><span class="e">✂️</span><span>The last 3 layers shout <b>"it's a cat!"</b> — this paper <b>throws them away</b>. We keep the feature maps, not the label.</span></div>
+  </div>
+
+  <footer class="foot">
+    <span>08b · VGG-19 · conv4_2 = "block 4, conv 2"</span>
+    <span>Content from deep blocks · style from shallow to deep</span>
+  </footer>
+</section>
+</body>
+</html>

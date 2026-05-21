@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>P2 · 07 · Filter → Feature Map</title>
+<link rel="stylesheet" href="../shared/tokens.css?v=2">
+</head>
+<body>
+<section class="slide">
+  <header class="masthead">
+    <span class="paper-cite">Chapter 2 · How the network sees</span>
+    <span class="slide-counter">10 / 32</span>
+  </header>
+
+  <div class="whead">
+    <span class="eyebrow structure"><span class="dot"></span> 🔍 THE BASIC UNIT</span>
+    <h1 class="slide-title">A filter slides across the image → a <span class="hl">feature map</span>.</h1>
+    <p class="winstruct"><span class="k">LIVE</span> Swap the 3×3 filter and watch where it lights up.</p>
+  </div>
+
+  <div class="warea">
+    <div class="wscale" style="transform:scale(2.3)"><div id="w"></div></div>
+  </div>
+
+  <footer class="foot">
+    <span>07 · Filter · feature map</span>
+    <span>Pixels = raw numbers · feature map = already interpreted</span>
+  </footer>
+</section>
+<script src="../assets/widgets.js"></script>
+<script>window.addEventListener('load',()=>NST.convolve(document.getElementById('w')));</script>
+</body>
+</html>
